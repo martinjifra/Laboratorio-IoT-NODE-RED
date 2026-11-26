@@ -24,7 +24,7 @@ Nuestro trabajo consistió en construir el flujo completo de ingesta y persisten
 
 ## 2. Arquitectura de Módulos
 
-```text
+text
 [Postman]
    │  Petición HTTP POST (Body en formato JSON)
    ▼
@@ -46,7 +46,7 @@ Nuestro trabajo consistió en construir el flujo completo de ingesta y persisten
                                   │ (Base de Datos NoSQL│
                                   │  Series Temporales) │
                                   └─────────────────────┘
-3. Componentes Implementados en Node-RED
+## 3. Componentes Implementados en Node-RED
 
 3.1. Entrada HTTP (http in) y Respuesta (http response)
 http in: Configurado con el método POST para escuchar directamente las solicitudes enviadas desde Postman (por ejemplo, /clase/equipo1/temperatura, /clase/equipo1/humedad o /clase/equipo2/datos).
@@ -85,7 +85,7 @@ return msg;
 3.3. Salida hacia InfluxDB (puerto 8086)
 El nodo de salida conecta Node-RED con el contenedor de InfluxDB a través de http://localhost:8086 (o el nombre del servicio en la red de Docker) utilizando el token de acceso y el bucket configurado.
 
-4. Prueba de Envío desde Postman
+## 4. Prueba de Envío desde Postman
 Para validar el funcionamiento del flujo se realizaron peticiones POST desde Postman con la siguiente estructura:
 
 Método: POST
@@ -100,14 +100,14 @@ JSON
   "humedad": 60
 }
 
-5. Resultados Observados en el Proyecto
+## 5. Resultados Observados en el Proyecto
 Persistencia en tiempo real: Cada petición POST enviada desde Postman atravesó el flujo de Node-RED, transformó sus valores a formato numérico y quedó registrada al instante en InfluxDB a través del puerto 8086.
 
 Consultas y gráficas por equipo: Gracias a la indexación mediante etiquetas (device_id y ubicacion), fue posible visualizar y filtrar las series temporales de cada equipo dentro de la interfaz de InfluxDB.
 
 Validación de tipos de datos: Se comprobó la importancia de convertir y validar los valores JSON a números antes de enviarlos al puerto 8086, evitando errores de escritura en la base de datos no relacional.
 
-6. Tecnologías Utilizadas
+## 6. Tecnologías Utilizadas
 InfluxDB v2: Base de datos no relacional orientada a series temporales (puerto 8086).
 
 Docker: Contenerización de los servicios del entorno.
