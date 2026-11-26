@@ -1,9 +1,9 @@
 # Laboratorio-IoT-NODE-RED
-Martin Jimenez Franco
-Juan Esteban Lopez Lopez
-Juan Esteban Sanchez Lazcano
-Sofía Molano Gálvez 
-Alejandro Rengifo Franco
+- Martin Jimenez Franco
+- Juan Esteban Lopez Lopez
+- Juan Esteban Sanchez Lazcano
+- Sofía Molano Gálvez
+- Alejandro Rengifo Franco
 
 # Ingesta y Almacenamiento de Datos IoT: Postman, Node-RED e InfluxDB en Docker
 
@@ -56,7 +56,7 @@ http response: Conectado para cerrar cada ciclo HTTP devolviendo el estado 200 O
 
 3.2. Nodos de Procesamiento (function)
 Las funciones reciben el msg.payload en formato JSON desde el nodo http in, convierten los valores recibidos a tipo numérico (Number(...)) y organizan el arreglo con los campos numéricos (fields) y las etiquetas de identificación (tags) que espera InfluxDB:
-
+```text
 const body = (typeof msg.payload === "object" && msg.payload !== null)
     ? msg.payload
     : {};
@@ -82,7 +82,7 @@ msg.payload = [
 ];
 
 return msg;
-
+```
 3.3. Salida hacia InfluxDB (puerto 8086)
 El nodo de salida conecta Node-RED con el contenedor de InfluxDB a través de http://localhost:8086 (o el nombre del servicio en la red de Docker) utilizando el token de acceso y el bucket configurado.
 
@@ -94,13 +94,13 @@ Método: POST
 URL: http://localhost:1880/clase/equipo2/datos
 
 Body (raw → JSON):
-
+```text
 JSON
 {
   "temperatura": 24,
   "humedad": 60
 }
-
+```
 ## 5. Resultados Observados en el Proyecto
 Persistencia en tiempo real: Cada petición POST enviada desde Postman atravesó el flujo de Node-RED, transformó sus valores a formato numérico y quedó registrada al instante en InfluxDB a través del puerto 8086.
 
