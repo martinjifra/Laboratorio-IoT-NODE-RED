@@ -24,7 +24,7 @@ Nuestro trabajo consistió en construir el flujo completo de ingesta y persisten
 
 ## 2. Arquitectura de Módulos
 
-text
+```text
 [Postman]
    │  Petición HTTP POST (Body en formato JSON)
    ▼
@@ -46,6 +46,7 @@ text
                                   │ (Base de Datos NoSQL│
                                   │  Series Temporales) │
                                   └─────────────────────┘
+```
 ## 3. Componentes Implementados en Node-RED
 
 3.1. Entrada HTTP (http in) y Respuesta (http response)
